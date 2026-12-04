@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stadtbaron 3D – Lüdenscheid-Edition</title>
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+</head>
+<body>
+  <div id="scene"></div>
+
+  <!-- Startbildschirm -->
+  <div id="setup" class="overlay">
+    <div class="setup-box">
+      <h1>STADTBARON <span>3D</span></h1>
+      <p class="sub">Lüdenscheid-Edition · Von der Lösenbacher Straße bis zur Wilhelmstraße</p>
+
+      <div class="tabs">
+        <button id="tab-local" class="on">🏠 An einem Gerät</button>
+        <button id="tab-online">🌐 Online-Lobby</button>
+      </div>
+
+      <!-- Lokales Spiel -->
+      <div id="local-pane">
+        <div class="setup-row">
+          <label>Anzahl Spieler</label>
+          <div id="count-btns" class="seg"></div>
+        </div>
+        <div id="player-setup"></div>
+        <div class="setup-row">
+          <label>Tempo der Computerspieler</label>
+          <select id="ai-speed">
+            <option value="900">Gemütlich</option>
+            <option value="600" selected>Normal</option>
+            <option value="250">Schnell</option>
+          </select>
+        </div>
+        <button id="start-btn" class="btn big primary">Spiel starten</button>
+      </div>
+
+      <!-- Online: erstellen / beitreten -->
+      <div id="online-pane" class="hidden">
+        <div class="setup-row"><label>Dein Name</label><input id="on-name" class="txt" maxlength="14" placeholder="Name" /></div>
+        <button id="btn-create" class="btn big primary wide">➕ Neue Lobby erstellen</button>
+        <div class="or"><span>oder mit Code beitreten</span></div>
+        <div class="join-row">
+          <input id="on-code" class="txt code" maxlength="5" placeholder="CODE" autocomplete="off" />
+          <button id="btn-join" class="btn big green">Beitreten</button>
+        </div>
+        <div id="on-status" class="status"></div>
+      </div>
+
+      <!-- Lobby -->
+      <div id="lobby-pane" class="hidden"></div>
+
+      <p class="hint">Steuerung: Linke Maustaste drehen · Rechte Maustaste verschieben · Mausrad zoomen · Feld anklicken für Details</p>
+    </div>
+  </div>
+
+  <!-- HUD -->
+  <div id="hud" class="hidden">
+    <div id="players"></div>
+    <div id="topbar">
+      <button id="btn-cam" class="icon-btn" title="Kamera folgt der Figur">🎥</button>
+      <button id="btn-speed" class="icon-btn" title="Animationstempo">⏩ 1×</button>
+      <button id="btn-log" class="icon-btn" title="Spielprotokoll">📜</button>
+      <button id="btn-help" class="icon-btn" title="Regeln">❔</button>
+    </div>
+    <div id="log" class="panel"></div>
+    <div id="bank" class="panel small"></div>
+    <div id="actionbar" class="panel">
+      <div id="turn-info"></div>
+      <div id="actions"></div>
+    </div>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="toasts"></div>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
